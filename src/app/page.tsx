@@ -58,7 +58,7 @@ export default function Home() {
       const JSZip = (await import('jszip')).default;
       const { saveAs } = (await import('file-saver'));
 
-      GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+      GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs`;
 
       const arrayBuffer = await file.arrayBuffer();
       // Pass a copy of the buffer to each library to avoid detaching issues
