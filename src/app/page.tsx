@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
@@ -61,7 +62,7 @@ export default function Home() {
 
       const arrayBuffer = await file.arrayBuffer();
       const pdfDoc = await getDocument({ data: arrayBuffer }).promise;
-      const pdfLibDoc = await PDFDocument.load(arrayBuffer);
+      const pdfLibDoc = await PDFDocument.load(arrayBuffer.slice(0));
       const numPages = pdfDoc.numPages;
 
       if (numPages > 300) {
