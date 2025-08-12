@@ -61,7 +61,8 @@ export default function Home() {
       GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
 
       const arrayBuffer = await file.arrayBuffer();
-      const pdfDoc = await getDocument({ data: arrayBuffer }).promise;
+      // Pass a copy of the buffer to each library to avoid detaching issues
+      const pdfDoc = await getDocument({ data: arrayBuffer.slice(0) }).promise;
       const pdfLibDoc = await PDFDocument.load(arrayBuffer.slice(0));
       const numPages = pdfDoc.numPages;
 
