@@ -55,7 +55,7 @@
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^3.24.2",
-    "pdfjs-dist": "^4.4.168",
+    "pdfjs-dist": "4.4.168",
     "pdf-lib": "^1.17.1",
     "jszip": "^3.10.1",
     "file-saver": "^2.0.5"
