@@ -14,7 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { extractConceptoAction } from './actions';
 import { sanitizeFilename } from '@/lib/sanitizer';
 import type { ProcessedPage } from '@/lib/types';
-import { FileText, Cog, X, FileZip, List, Bot } from 'lucide-react';
+import { FileText, Cog, X, FileArchive, List, Bot } from 'lucide-react';
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
@@ -189,7 +189,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-center space-x-2">
                 <Switch id="zip-mode" checked={downloadAsZip} onCheckedChange={setDownloadAsZip} />
-                <Label htmlFor="zip-mode" className="flex items-center gap-2"><FileZip className="h-4 w-4" />Descargar como .zip</Label>
+                <Label htmlFor="zip-mode" className="flex items-center gap-2"><FileArchive className="h-4 w-4" />Descargar como .zip</Label>
               </div>
               <p className="text-sm text-muted-foreground flex items-center gap-2"><Bot className="h-4 w-4 text-accent" />La extracción de conceptos es asistida por IA.</p>
             </div>
