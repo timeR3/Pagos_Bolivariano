@@ -4,8 +4,7 @@ export interface ProcessedPage {
     fileName: string;
     size: string; // in KB
     concepto: string;
-    confidence: number;
+    estado: string;
     pdfBytes: Uint8Array;
-    status: 'ok' | 'warn' | 'err';
   }
   

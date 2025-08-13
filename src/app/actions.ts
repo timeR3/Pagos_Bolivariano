@@ -1,14 +1,14 @@
 'use server';
 
-import { extractConceptoFromReceipt, type ExtractConceptoFromReceiptInput } from '@/ai/flows/extract-concepto-from-receipt';
+import { extractDataFromReceipt, type ExtractDataFromReceiptInput } from '@/ai/flows/extract-concepto-from-receipt';
 
-export async function extractConceptoAction(input: ExtractConceptoFromReceiptInput) {
+export async function extractDataAction(input: ExtractDataFromReceiptInput) {
     try {
-        const result = await extractConceptoFromReceipt(input);
+        const result = await extractDataFromReceipt(input);
         return result;
     } catch (error) {
-        console.error("Error in extractConceptoAction:", error);
+        console.error("Error in extractDataAction:", error);
         // Return a default value in case of an error to prevent the client from crashing.
-        return { concepto: '', confidence: 0 };
+        return { concepto: '', estado: 'Error de extracción' };
     }
 }

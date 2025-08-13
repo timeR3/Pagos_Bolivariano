@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { extractConceptoAction } from './actions';
+import { extractDataAction } from './actions';
 import { sanitizeFilename } from '@/lib/sanitizer';
 import type { ProcessedPage } from '@/lib/types';
 import { FileText, Cog, X, FileArchive, List, Bot } from 'lucide-react';
@@ -98,7 +98,7 @@ export default function Home() {
         await page.render({ canvasContext: context, viewport: viewport }).promise;
         const imageUri = canvas.toDataURL('image/png');
 
-        const { concepto, confidence } = await extractConceptoAction({ pageText, imageUri });
+        const { concepto, estado } = await extractDataAction({ pageText, imageUri });
         
         let sanitized = sanitizeFilename(concepto);
         if (!sanitized) {
@@ -117,11 +117,8 @@ export default function Home() {
         const [copiedPage] = await newPdfDoc.copyPages(pdfLibDoc, [i - 1]);
         newPdfDoc.addPage(copiedPage);
         const pdfBytes = await newPdfDoc.save();
-
-        let status: ProcessedPage['status'];
-        if (confidence >= 0.85) status = 'ok';
-        else if (confidence >= 0.6) status = 'warn';
-        else status = 'err';
+        
+        const finalEstado = estado || "Sin estado";
 
         processedPages.push({
           id: `${file.name}-p${i}`,
@@ -129,12 +126,11 @@ export default function Home() {
           fileName: `${finalFilename}.pdf`,
           size: `${(pdfBytes.length / 1024).toFixed(2)} KB`,
           concepto: concepto || 'No encontrado',
-          confidence,
+          estado: finalEstado,
           pdfBytes,
-          status,
         });
 
-        addLog(`Página ${i} procesada. Concepto: "${concepto || 'N/A'}" (Confianza: ${confidence.toFixed(2)})`);
+        addLog(`Página ${i} procesada. Concepto: "${concepto || 'N/A'}". Estado: "${finalEstado}"`);
       }
 
       setResults(processedPages);
@@ -193,7 +189,7 @@ export default function Home() {
                 <Switch id="zip-mode" checked={downloadAsZip} onCheckedChange={setDownloadAsZip} />
                 <Label htmlFor="zip-mode" className="flex items-center gap-2"><FileArchive className="h-4 w-4" />Descargar como .zip</Label>
               </div>
-              <p className="text-sm text-muted-foreground flex items-center gap-2"><Bot className="h-4 w-4 text-accent" />La extracción de conceptos es asistida por IA.</p>
+              <p className="text-sm text-muted-foreground flex items-center gap-2"><Bot className="h-4 w-4 text-accent" />La extracción de datos es asistida por IA.</p>
             </div>
           </div>
 

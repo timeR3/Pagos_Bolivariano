@@ -3,37 +3,11 @@
 import type { ProcessedPage } from "@/lib/types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Download, FileText, HardDrive, Info } from "lucide-react";
+import { Download, FileText, HardDrive, Info, Tag } from "lucide-react";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { cn } from "@/lib/utils";
 
-interface ResultsTableProps {
-  results: ProcessedPage[];
-  variant?: 'default' | 'compact';
-}
-
-function getConfidenceBadgeVariant(status: ProcessedPage['status']): 'default' | 'secondary' | 'destructive' {
-  switch (status) {
-    case 'ok':
-      return 'default';
-    case 'warn':
-      return 'secondary';
-    case 'err':
-      return 'destructive';
-  }
-}
-
-function getConfidenceBadgeLabel(status: ProcessedPage['status']): string {
-    switch (status) {
-      case 'ok':
-        return 'Alta';
-      case 'warn':
-        return 'Media';
-      case 'err':
-        return 'Baja';
-    }
-}
 
 const handleDownload = (pdfBytes: Uint8Array, fileName: string) => {
     import('file-saver').then(FileSaver => {
@@ -41,6 +15,11 @@ const handleDownload = (pdfBytes: Uint8Array, fileName: string) => {
         FileSaver.saveAs(blob, fileName);
     });
 };
+
+interface ResultsTableProps {
+  results: ProcessedPage[];
+  variant?: 'default' | 'compact';
+}
 
 export function ResultsTable({ results, variant = 'default' }: ResultsTableProps) {
   if (results.length === 0) {
@@ -59,7 +38,7 @@ export function ResultsTable({ results, variant = 'default' }: ResultsTableProps
                 <TableHead>Página</TableHead>
                 <TableHead>Nombre de Archivo</TableHead>
                 <TableHead>Concepto Extraído</TableHead>
-                <TableHead className="text-center">Confianza</TableHead>
+                <TableHead className="text-center">Estado</TableHead>
                 <TableHead className="text-right">Tamaño</TableHead>
                 <TableHead className="text-right">Acción</TableHead>
               </TableRow>
@@ -90,8 +69,9 @@ export function ResultsTable({ results, variant = 'default' }: ResultsTableProps
                     </Tooltip>
                 </TableCell>
                 <TableCell className="text-center">
-                  <Badge variant={getConfidenceBadgeVariant(result.status)}>
-                    {getConfidenceBadgeLabel(result.status)}
+                  <Badge variant="outline">
+                    <Tag className="mr-1 h-3 w-3" />
+                    {result.estado}
                   </Badge>
                 </TableCell>
                 {!isCompact && <TableCell className="text-right font-mono text-sm">{result.size}</TableCell>}
