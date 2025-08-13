@@ -15,21 +15,21 @@ interface ResultsSummaryProps {
 
 const statusConfig = {
   ok: {
-    label: "Confianza Alta",
+    label: "Resultados OK",
     variant: "default",
     icon: <CheckCircle className="h-5 w-5 text-green-500" />,
     style: "border-green-500/50",
     value: "ok"
   },
   warn: {
-    label: "Confianza Media",
+    label: "Resultados con Advertencia",
     variant: "secondary",
     icon: <AlertTriangle className="h-5 w-5 text-yellow-500" />,
     style: "border-yellow-500/50",
     value: "warn"
   },
   err: {
-    label: "Confianza Baja",
+    label: "Resultados con Error",
     variant: "destructive",
     icon: <XCircle className="h-5 w-5 text-red-500" />,
     style: "border-red-500/50",
