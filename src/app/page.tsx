@@ -3,7 +3,7 @@
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { FileUploader } from '@/components/file-uploader';
-import { ResultsTable } from '@/components/results-table';
+import { ResultsSummary } from '@/components/results-summary';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -230,7 +230,8 @@ export default function Home() {
             </Button>
           )}
 
-          <ResultsTable results={results} />
+          <ResultsSummary results={results} />
+
         </CardContent>
       </Card>
     </main>
